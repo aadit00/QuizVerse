@@ -1,0 +1,166 @@
+:root {
+  --bg1: #eef1ff;
+  --bg2: #fdf2ff;
+  --card: #ffffff;
+  --text: #1f2230;
+  --muted: #6b7089;
+  --accent: #6c5ce7;
+  --accent2: #a855f7;
+  --border: #dcdff0;
+  --option: #f1f2ff;
+  --shadow: 0 10px 30px rgba(108, 92, 231, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg1: #12131c;
+    --bg2: #1b1530;
+    --card: #1e2030;
+    --text: #f0f1fa;
+    --muted: #9a9fbd;
+    --border: #33364d;
+    --option: #2a2d45;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  color: var(--text);
+}
+
+header { text-align: center; padding: 28px 12px 8px; }
+header h1 { margin: 0; font-size: 2.4rem; letter-spacing: 1px; }
+header h1 span {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+header p { margin: 6px 0 0; color: var(--muted); }
+
+main { flex: 1; width: 100%; max-width: 620px; margin: 20px auto; padding: 0 14px; }
+
+.card {
+  background: var(--card);
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+form { display: flex; flex-direction: column; gap: 8px; }
+label { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-top: 6px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.row select { width: 100%; }
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+}
+
+button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(108, 92, 231, 0.35); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+#start-btn { margin-top: 12px; }
+#revise-btn { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+#fifty { background: #f39c12; width: 100%; }
+#again { margin-top: 10px; }
+
+#error { color: #e74c3c; min-height: 1.2em; font-weight: 600; }
+
+h2 { margin: 18px 0 10px; }
+
+/* Quiz screen */
+.bar { height: 8px; background: var(--option); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+#bar-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 0.4s ease;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+#timer.danger { color: #e74c3c; animation: pulse 0.6s infinite alternate; }
+@keyframes pulse { to { transform: scale(1.15); } }
+
+#question { font-size: 1.3rem; line-height: 1.4; margin: 18px 0; }
+
+#options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.option {
+  background: var(--option);
+  color: var(--text);
+  border: 2px solid transparent;
+  padding: 16px;
+  text-align: left;
+  font-weight: 500;
+}
+.option:hover:not(:disabled) { border-color: var(--accent); background: var(--option); }
+.option:disabled { opacity: 1; }
+.option.correct { background: #2ecc71; color: #fff; animation: pop 0.3s; }
+.option.wrong { background: #e74c3c; color: #fff; animation: shake 0.3s; }
+
+@keyframes pop { 50% { transform: scale(1.05); } }
+@keyframes shake {
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Result */
+#result-screen { text-align: center; }
+#final-score { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+
+/* Leaderboard */
+table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 10px; }
+th { background: var(--accent); color: #fff; }
+th, td { padding: 10px; text-align: left; }
+tbody tr:nth-child(even) { background: var(--option); }
+
+footer { text-align: center; padding: 14px; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 480px) {
+  #options { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; }
+  header h1 { font-size: 1.9rem; }
+}
